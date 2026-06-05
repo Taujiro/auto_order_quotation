@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and dependency caches
+.venv/
+venv/
+env/
+.packages/
+node_modules/
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Generated outputs and private business data
+outputs/
+data/
+private/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.xml
+*.pdf
+
+# Keep repository docs/examples versionable when explicitly added later
+!README.md
+!requirements.txt
+
+# Logs and OS/editor files
+*.log
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
