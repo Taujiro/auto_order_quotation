@@ -1,90 +1,92 @@
-# Pedido Distribuidor
+# Auto Order Quotation
 
-Aplicativo local para automatizar a preparação, conferência e acompanhamento de pedidos feitos a distribuidores. O projeto nasceu de uma necessidade prática: reduzir trabalho manual com planilhas, evitar perda de arquivos importantes e transformar automações locais em um repositório de backup e portfólio profissional.
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-red?logo=streamlit)
+![Local App](https://img.shields.io/badge/app-local-blue)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![AI Assisted](https://img.shields.io/badge/AI-assisted-purple)
 
-## O Que O App Faz
+A local Python and Streamlit application designed to automate distributor purchasing workflows, quotation analysis, and invoice receiving validation.
 
-O Pedido Distribuidor ajuda a:
+## Overview
 
-- importar uma planilha base de pedido;
-- gerar modelos de cotação para fornecedores;
-- importar respostas de distribuidores;
-- consolidar o menor preço por item;
-- separar pedidos por fornecedor e localidade;
-- gerar uma planilha final de compra;
-- conferir recebimento a partir de XMLs de NF-e;
-- identificar pendências, divergências de preço, divergências de fornecedor e itens recebidos parcialmente.
+Pedido Distribuidor was built to support a real purchasing process based on spreadsheets, distributor quotations, and NF-e XML files.
 
-## Problema Resolvido
+The application reduces repetitive manual work by centralizing the complete workflow, from quotation generation to purchase consolidation and receiving validation.
 
-Antes deste app, o fluxo dependia de muitas ações manuais em Excel: separar itens por tipo de cotação, comparar preços, montar pedidos por fornecedor, acompanhar o que chegou e o que ficou pendente. Além de consumir tempo, esse processo aumentava o risco de erro e deixava o histórico preso ao computador local.
+Its main purpose is to increase reliability, reduce operational errors, and speed up purchasing decisions.
 
-Este projeto organiza esse fluxo em uma ferramenta local, com testes automatizados e estrutura pronta para versionamento no GitHub.
+## What the Application Does
 
-## Por Que Criei Esta Solução
+The application helps:
 
-Eu vinha criando aplicativos locais para resolver problemas reais do meu trabalho. Com o tempo, percebi um risco importante: se o computador parasse de funcionar, eu poderia perder ferramentas úteis e aprendizados acumulados.
+* import a base purchase spreadsheet;
+* generate quotation templates for distributors;
+* import supplier responses;
+* automatically select the lowest price for each item;
+* split purchase orders by distributor and region;
+* generate the final purchase workbook;
+* validate received items using NF-e XML files;
+* identify pending items and inconsistencies.
 
-Decidi então usar o GitHub como:
+## Why I Built This
 
-- backup dos projetos;
-- histórico de evolução das soluções;
-- portfólio de automações e ferramentas criadas por mim;
-- forma de mostrar meu raciocínio prático na solução de problemas operacionais.
+This project originated from a practical need in my daily work.
 
-## Tecnologias Usadas
+Many purchasing activities depended heavily on manual Excel operations, such as comparing quotations, separating items by distributor, and validating deliveries. Besides being time-consuming, these processes increased the risk of errors and made information difficult to maintain.
 
-- Python
-- Streamlit
-- OpenPyXL
-- Unittest
-- XML ElementTree
-- Batch scripts para execução local no Windows
+As I started building small local tools to solve these problems, I realized that keeping everything only on my computer created another risk: losing both the applications and the accumulated knowledge.
 
-## Como Instalar
+I decided to organize these solutions on GitHub both as a backup strategy and as a portfolio project, documenting how I use automation and software development to solve real operational problems.
 
-Requisitos:
+## Technologies
 
-- Windows
-- Python instalado ou runtime Python disponível
+* Python
+* Streamlit
+* OpenPyXL
+* XML ElementTree
+* Unittest
+* Batch scripts for local Windows execution
 
-Clone o repositório e instale as dependências:
+## Main Features
 
-```bat
-pip install -r requirements.txt
-```
+### Quotation Workflow
 
-Também é possível usar o arquivo `run_app.bat`, que tenta preparar o ambiente local automaticamente.
+* Import base order spreadsheets.
+* Generate quotation templates.
+* Import distributor responses.
+* Automatically consolidate the lowest prices.
+* Detect missing quotations and relevant inconsistencies.
 
-## Como Executar
+### Purchase Export
 
-No Windows, execute:
+* Generate a final purchase workbook.
+* Create distributor-specific worksheets.
+* Export technical data for future receiving validation.
+* Produce consolidated and raw pricing sheets.
 
-```bat
-run_app.bat
-```
+### Receiving Validation
 
-Ou manualmente:
+* Upload previously generated purchase spreadsheets.
 
-```bat
-streamlit run app.py
-```
+* Upload multiple NF-e XML files.
 
-Depois, acesse a URL local exibida pelo Streamlit no navegador.
+* Validate received quantities.
 
-## Como Rodar Os Testes
+* Detect:
 
-```bat
-run_tests.bat
-```
+  * fully received items;
+  * partially received items;
+  * pending items;
+  * items without quotation;
+  * price differences;
+  * supplier differences;
+  * unexpected items;
+  * probable matching products.
 
-Ou:
+* Export a receiving validation report.
 
-```bat
-python -m unittest discover -s tests -v
-```
-
-## Estrutura Do Projeto
+## Project Structure
 
 ```text
 .
@@ -106,53 +108,91 @@ python -m unittest discover -s tests -v
 └── run_tests.bat
 ```
 
-## Principais Funcionalidades
+## Installation
 
-### Pedido E Cotação
+Install the dependencies:
 
-- Leitura da planilha base de pedido.
-- Geração de modelos de cotação GO e GO ES.
-- Importação de respostas dos fornecedores.
-- Consolidação automática pelo menor preço.
-- Detecção de pendências e divergências relevantes.
+```powershell
+pip install -r requirements.txt
+```
 
-### Exportação
+The project can also be started using:
 
-- Planilha final com abas de consolidação.
-- Aba por distribuidor formatada para print.
-- Aba crua com preços unitários e totais por fornecedor.
-- Base técnica de recebimento para uso posterior.
+```powershell
+run_app.bat
+```
 
-### Recebimento Por XML
+## Running the Application
 
-- Upload da planilha de pedido já gerada pelo app.
-- Upload de múltiplos XMLs de NF-e.
-- Conferência de itens recebidos.
-- Identificação de:
-  - recebido OK;
-  - parcial;
-  - pendente;
-  - sem cotação;
-  - divergência de preço;
-  - divergência de fornecedor;
-  - item a mais;
-  - provável mesmo item.
-- Exportação de uma planilha de conferência de recebimento.
+Start the Streamlit application:
 
-## Cuidados Com Dados
+```powershell
+streamlit run app.py
+```
 
-O repositório foi preparado para não versionar planilhas, XMLs, logs, ambientes virtuais, caches, credenciais ou dados privados. Arquivos reais de pedido, cotação e notas fiscais devem ficar fora do Git.
+Or simply execute:
 
-## Próximos Passos
+```powershell
+run_app.bat
+```
 
-- Melhorar a interface visual da etapa de recebimento.
-- Adicionar exemplos fictícios sem dados sensíveis.
-- Permitir cadastro manual de equivalências entre códigos diferentes do mesmo item.
-- Criar relatórios resumidos por fornecedor.
-- Adicionar empacotamento ou instalador local mais simples.
+Then access the local URL displayed by Streamlit.
 
-## Transparência Sobre IA
+## Tests
 
-Este projeto foi desenvolvido com apoio de IA/Codex como ferramenta de desenvolvimento, revisão e aceleração. A definição do problema, validação do fluxo, decisões de produto, testes práticos e direção da solução foram conduzidos por mim.
+Run:
 
-O objetivo do repositório é mostrar uma solução real de automação criada para uma necessidade concreta, com uso transparente de ferramentas modernas de apoio ao desenvolvimento.
+```powershell
+run_tests.bat
+```
+
+Or:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Security and Privacy
+
+This repository intentionally excludes:
+
+* real spreadsheets;
+* quotation files;
+* NF-e XML files;
+* logs;
+* virtual environments;
+* cache files;
+* credentials;
+* other sensitive business information.
+
+Real operational data should remain outside version control.
+
+## Future Improvements
+
+* Improve the receiving interface.
+* Add fictional sample files.
+* Support manual item equivalence mappings.
+* Create summary reports by distributor.
+* Package the application into a simpler installer.
+
+## AI-Assisted Development
+
+This project was developed with support from AI/Codex as a development, review, and acceleration tool.
+
+## What I Learned
+
+Building this project allowed me to deepen my understanding of both software development and real-world operational workflows.
+
+Some of the main lessons and skills reinforced during the project include:
+
+* Designing applications around practical business problems rather than purely technical exercises.
+* Structuring Python projects into modules to improve maintainability.
+* Working with Excel files and automating spreadsheet-based processes.
+* Parsing and validating NF-e XML files.
+* Implementing automated tests with unittest.
+* Building local interfaces with Streamlit.
+* Organizing projects with Git and GitHub for version control and backup.
+* Documenting applications for maintainability and portfolio purposes.
+* Using AI-assisted development transparently as a productivity and acceleration tool.
+
+The problem definition, workflow decisions, practical validation, and overall direction were led by me. AI was used to help structure, implement, review, and improve the solution while transforming a real operational need into a working local application.
