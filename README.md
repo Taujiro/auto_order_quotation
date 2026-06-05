@@ -1,6 +1,6 @@
 # Auto Order Quotation
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.12+-blue?logo=python)
 ![Streamlit](https://img.shields.io/badge/Streamlit-red?logo=streamlit)
 ![Local App](https://img.shields.io/badge/app-local-blue)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
